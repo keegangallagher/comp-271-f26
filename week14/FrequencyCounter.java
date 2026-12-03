@@ -28,10 +28,13 @@ public class FrequencyCounter {
         // A new int array starts out all zeros: nothing counted yet.
         int[] counts = new int[ASCII_SIZE];
 
-        // TODO: walk the message one character at a time, and add 1 to the
-        // slot for that character. Skip any character that has no slot.
-        // Useful: message.length() and message.charAt(i).
-
+        for (int i = 0; i < message.length(); i++) {
+            char letter = message.charAt(i);
+            if (letter < 128){
+                counts[letter] ++;
+            }
+        }
+    
         return counts;
     } // method countFrequency
 
@@ -48,8 +51,12 @@ public class FrequencyCounter {
      * @param counts an array of 128 counts, as returned by countFrequency
      */
     public static void printFrequencies(int[] counts) {
-        // TODO: print the non-zero slots. To print slot i as a character
-        // rather than as a number, cast it: (char) i
+    
+        for (int i = 0; i < counts.length; i++){
+            if (counts[i] > 0) {
+                System.out.println("'" + (char) i + "'" + counts[i]);
+            }
+        }
     } // method printFrequencies
 
     /**
