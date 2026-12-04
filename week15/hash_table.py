@@ -115,8 +115,53 @@ class HashTable:
         self.size += 1
         self.current_load = self.occupancy / self.capacity
 
-        # FINAL ASSIGNMENT: if current_load has reached resize_threshold,
-        # resize and rehash the underlying array (see the README, Part 1).
+        if self.current_load >= self.resize_threshold:
+            self.resize()
+            
+    def resize(self):
+        """Double the capacity and rehash every node into the new array.
+
+        Every node is moved (not copied) by insertion at the head, exactly
+        as add does, but using the NEW capacity as the modulus. Occupancy
+        is recomputed because chains may split or merge; size is unchanged.
+        """
+        # Step 1: a temporary array twice as long, every position empty.
+        temp = [None] * (self.capacity * 2)
+        new_occupancy = 0
+
+        # Step 2: walk every position of the old array...
+        for position in range(self.capacity):
+            current = self.underlying[position]
+
+            # ...and every node of that position's chain.
+            while current is not None:
+                # Save the next node BEFORE moving this one: set_next
+                # below overwrites current's pointer.
+                following = current.get_next()
+
+                # Step 3: the modulus is now the temporary array's length.
+                new_position = hash(current.value) % len(temp)
+
+                # An empty target position means a newly occupied one.
+                if temp[new_position] is None:
+                    new_occupancy += 1
+
+                # Step 4: insert at the head of the new chain.
+                current.set_next(temp[new_position])
+                temp[new_position] = current
+
+                # Continue with the node we saved.
+                current = following
+
+        # Step 5: the temporary array becomes the underlying array.
+        self.underlying = temp
+        self.capacity = len(temp)
+        self.occupancy = new_occupancy
+        self.current_load = self.occupancy / self.capacity
+
+        return
+
+        
 
     def __str__(self) -> str:
         """Return each position with its chain, then the table's numbers.
@@ -158,7 +203,7 @@ if __name__ == "__main__":
     # the positions (and the chains) will differ every time you run this.
     # No resizing yet: with capacity 2, the load soon reaches 1.0.
     table = HashTable()
-    for name in ["Leo", "Ali", "Mia", "Jacob", "Priya"]:
+    for name in ["Leo", "Ali", "Mia", "Jacob", "Priya","Keegan", "Julia", "Mona", "Ellie"]:
         table.add(name)
         print(f"after adding {name}:")
         print(table)

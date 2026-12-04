@@ -66,7 +66,7 @@ public class FrequencyCounter {
      * @param args optional message, typed in quotes after the program name
      */
     public static void main(String[] args) {
-        String message = "hello world";
+        String message = " Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse egestas dignissim vulputate. Vestibulum dolor leo, vulputate id urna at, luctus viverra risus. Maecenas ut sollicitudin diam, eu porta metus. In varius tortor pharetra urna dictum consequat. Nunc augue nibh, blandit eget tortor quis, volutpat malesuada neque. Sed ac cursus risus. Integer lacinia convallis ligula, ut dictum quam varius ut. Duis viverra, neque id lacinia viverra, nunc eros aliquam nisi, eu dictum dolor nibh vel dui. Duis blandit placerat urna et consequat.";
         if (args.length > 0) {
             message = args[0];
         }
